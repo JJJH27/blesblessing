@@ -1,0 +1,600 @@
+{
+  "version": 2,
+  "branding": {
+    "name": "BLESSING"
+  },
+  "typography": {
+    "heroTitlePx": 60,
+    "heroSubtitlePx": 20,
+    "sectionTitlePx": 38,
+    "cardTitlePx": 22,
+    "bodyPx": 16,
+    "navPx": 15
+  },
+  "theme": {
+    "defaultMode": "dark",
+    "accent": "sapphire",
+    "showBackgroundImage": true,
+    "darkOverlayOpacity": 78,
+    "lightOverlayOpacity": 92
+  },
+  "images": {
+    "background": "asset:backdrop",
+    "heroLogo": "/uploads/c67719e9db0a64b11f6e372efa6010e1.png",
+    "tokenLogo": "/uploads/a603c43e4cabd7263e5c9eb27159df7b.png",
+    "tuxaLogo": "asset:tuxa",
+    "explorerLogo": "/uploads/f36da2553614572071f110f49fbc6c23.png",
+    "utilityHero": "/uploads/817946af1bccab4a3691dc79e7fc0179.png",
+    "walletWebLogo": "/uploads/3e2127b59635cebc3b9d31bdae054622.png",
+    "walletAndroidLogo": "/uploads/6b8e152b801a2aaf1584a681f954de70.png",
+    "gamesHero": "/uploads/5a7d4424e992a737d2557c83763cd272.png",
+    "poolWinLogo": "/uploads/cdaa34f66edd8240dd538a88fb5e7eee.png",
+    "exchangeHero": "asset:exchange",
+    "exchangePreview": "asset:exchange"
+  },
+  "tokenInfo": {
+    "name": "Blessing",
+    "symbol": "Bles",
+    "type": "ERC20",
+    "supply": "500,000,000",
+    "contractAddress": "0x2830b5a25e70ABb6f82B3333f3DF4A88379Cc91a",
+    "explorerUrl": "https://0x4e4542e3.explorer.aurora-cloud.dev/token/0x2830b5a25e70ABb6f82B3333f3DF4A88379Cc91a",
+    "explorerApiBase": "https://0x4e4542e3.explorer.aurora-cloud.dev/api/v2/tokens",
+    "networkChainId": "0x4e4542e3",
+    "networkName": "TuxaChain",
+    "networkRpcUrl": "https://0x4e4542e3.rpc.aurora-cloud.dev",
+    "networkExplorerUrl": "https://0x4e4542e3.explorer.aurora-cloud.dev/",
+    "networkCurrencySymbol": "WNEAR"
+  },
+  "tokenomics": [
+    {
+      "id": "tok-liquidity",
+      "percentage": 50,
+      "color": "blue",
+      "label": {
+        "es": "Liquidez y Exchange",
+        "en": "Liquidity & Exchange"
+      }
+    },
+    {
+      "id": "tok-utility",
+      "percentage": 30,
+      "color": "indigo",
+      "label": {
+        "es": "Utilidad (NFT, Juegos)",
+        "en": "Utility (NFT, Games)"
+      }
+    },
+    {
+      "id": "tok-social",
+      "percentage": 15,
+      "color": "emerald",
+      "label": {
+        "es": "Social y Ayuda Humanitaria",
+        "en": "Social & Humanitarian Aid"
+      }
+    },
+    {
+      "id": "tok-project",
+      "percentage": 5,
+      "color": "amber",
+      "label": {
+        "es": "Proyecto (Pagos, Promo, Regalos)",
+        "en": "Project (Payments, Promo, Gifts)"
+      }
+    }
+  ],
+  "features": [
+    {
+      "id": "feat-social",
+      "icon": "heart",
+      "title": {
+        "es": "Impacto Social",
+        "en": "Social Impact"
+      },
+      "description": {
+        "es": "Una parte fundamental del proyecto es llevar ayuda y donaciones a quienes más lo necesitan. A través de ONGs o donaciones directas, Blessing busca ser un canal para el apoyo humanitario.",
+        "en": "A fundamental part of the project is bringing help and donations to those who need it most. Through NGOs or direct donations, Blessing aims to be a channel for humanitarian support."
+      }
+    },
+    {
+      "id": "feat-entertainment",
+      "icon": "gamepad",
+      "title": {
+        "es": "Entretenimiento y Tecnología",
+        "en": "Entertainment & Technology"
+      },
+      "description": {
+        "es": "Además del uso en transacciones y proyectos sociales, Blessing también puede ser utilizado en juegos, NFTs y actividades de ocio, brindando una experiencia interactiva.",
+        "en": "Beyond transactions and social projects, Blessing can be used in games, NFTs, and leisure activities, providing an interactive experience."
+      }
+    },
+    {
+      "id": "feat-community",
+      "icon": "users",
+      "title": {
+        "es": "Comunidad",
+        "en": "Community"
+      },
+      "description": {
+        "es": "Con Blessing, no solo puedes realizar transacciones y generar ingresos, sino que también puedes formar parte de una comunidad que busca una opción más en la tecnología blockchain.",
+        "en": "With Blessing, you can not only perform transactions and generate income but also be part of a community looking for another option in blockchain technology."
+      }
+    },
+    {
+      "id": "feat-economy",
+      "icon": "globe",
+      "title": {
+        "es": "Economía Social",
+        "en": "Social Economy"
+      },
+      "description": {
+        "es": "Imagina poder hacer transacciones rápidas usando Blessing como token de tu negocio o simplemente enviar Bles como pago por un servicio o remesas, es fácil y sencillo.",
+        "en": "Imagine making fast transactions using Blessing as your business token or simply sending Bles as payment for a service or remittance; it is easy and simple."
+      }
+    }
+  ],
+  "dapps": [
+    {
+      "id": "dapp-staking",
+      "title": {
+        "es": "Blessing Staking",
+        "en": "Blessing Staking"
+      },
+      "description": {
+        "es": "Es una Dapp exclusiva para el token Bles, donde podrás participar de un stake comunitario, formando nodos stake.",
+        "en": "An exclusive Dapp for the Bles token, where you can participate in community staking by forming stake nodes."
+      },
+      "featuresTitle": {
+        "es": "Características",
+        "en": "Features"
+      },
+      "features": {
+        "es": [
+          "Creación de nodos virtuales stake donde otros también podrán invertir Blessing para generar más token.",
+          "Cada nodo stake brinda un porcentaje para repartir entre subnodos."
+        ],
+        "en": [
+          "Creation of virtual stake nodes where others can also invest Blessing to generate more tokens.",
+          "Each stake node provides a percentage to distribute among sub-nodes."
+        ]
+      },
+      "ctaButton": {
+        "es": "Abrir Staking",
+        "en": "Open Staking"
+      },
+      "ctaUrl": "https://blessingstaking.vercel.app/",
+      "visualType": "staking",
+      "accent": "blue"
+    },
+    {
+      "id": "dapp-prediction",
+      "title": {
+        "es": "Blessing Market Prediction",
+        "en": "Blessing Market Prediction"
+      },
+      "description": {
+        "es": "Es una Dapp, donde podrás participar y crear mercados predictivos, para tradear con ellos.",
+        "en": "A Dapp where you can participate and create predictive markets to trade with them."
+      },
+      "featuresTitle": {
+        "es": "Características",
+        "en": "Features"
+      },
+      "features": {
+        "es": [
+          "Crea mercados.",
+          "Participa del trading.",
+          "Participa del pool de liquidez."
+        ],
+        "en": [
+          "Create markets.",
+          "Participate in trading.",
+          "Participate in the liquidity pool."
+        ]
+      },
+      "ctaButton": {
+        "es": "Abrir Market",
+        "en": "Open Market"
+      },
+      "ctaUrl": "https://blessingmarketpre.vercel.app/",
+      "visualType": "prediction",
+      "accent": "indigo"
+    }
+  ],
+  "wallets": [
+    {
+      "id": "wallet-web",
+      "name": {
+        "es": "Bles Wallet",
+        "en": "Bles Wallet"
+      },
+      "subtitle": {
+        "es": "Acceso web instantáneo para gestionar y transferir Bles.",
+        "en": "Instant web access to manage and transfer Bles."
+      },
+      "url": "https://bleswallet.vercel.app/",
+      "image": "",
+      "platform": "web"
+    },
+    {
+      "id": "wallet-android",
+      "name": {
+        "es": "Bles Wallet Android",
+        "en": "Bles Wallet Android"
+      },
+      "subtitle": {
+        "es": "Aplicación móvil Android para llevar tus Bles contigo.",
+        "en": "Android mobile app to carry your Bles anywhere."
+      },
+      "url": "https://www.google.com/url?q=https%3A%2F%2Famaranth-gothic-carp-349.mypinata.cloud%2Fipfs%2Fbafybeid6pug6lzthwea2f2pbs36wfigruwo3pinxgitzsupkswghkbwvnq&sa=D&sntz=1&usg=AOvVaw0Mvwa53iIESeXgKqmi0kDH",
+      "image": "",
+      "platform": "android"
+    }
+  ],
+  "games": [],
+  "socials": [
+    {
+      "id": "social-telegram",
+      "label": "Telegram",
+      "platform": "telegram",
+      "url": "https://t.me/BlessingLightning/"
+    },
+    {
+      "id": "social-x",
+      "label": "X (Twitter)",
+      "platform": "x",
+      "url": "https://x.com/Blessingblessx"
+    }
+  ],
+  "heroButtons": [
+    {
+      "id": "hero-btn-2",
+      "label": {
+        "es": "Blessing Exchange",
+        "en": "Blessing Exchange"
+      },
+      "variant": "outline",
+      "color": "slate",
+      "shape": "rounded",
+      "icon": "external",
+      "targetType": "page",
+      "targetUrl": "",
+      "targetPage": "exchange",
+      "targetSectionId": "",
+      "placement": "hero"
+    }
+  ],
+  "extraButtons": [],
+  "commerceButtonStyle": {
+    "variant": "solid",
+    "color": "accent",
+    "shape": "rounded",
+    "icon": "external"
+  },
+  "exchangeButtonStyle": {
+    "variant": "solid",
+    "color": "accent",
+    "shape": "rounded",
+    "icon": "external"
+  },
+  "homeSectionsVisibility": {
+    "hero": true,
+    "features": true,
+    "dapps": false,
+    "commerce": false
+  },
+  "builtInPagesMeta": {
+    "home": {
+      "enabled": true,
+      "showInMenu": true,
+      "deleted": false
+    },
+    "token": {
+      "enabled": false,
+      "showInMenu": false,
+      "deleted": false
+    },
+    "utility": {
+      "enabled": true,
+      "showInMenu": true,
+      "deleted": false
+    },
+    "games": {
+      "enabled": false,
+      "showInMenu": false,
+      "deleted": true
+    },
+    "exchange": {
+      "enabled": false,
+      "showInMenu": false,
+      "deleted": false
+    }
+  },
+  "customPages": [
+    {
+      "id": "page-1796408839392",
+      "slug": "juegos",
+      "showInMenu": true,
+      "navLabel": {
+        "es": "Juegos",
+        "en": "New Page 1"
+      },
+      "title": {
+        "es": "Juegos",
+        "en": "New Page 1"
+      },
+      "subtitle": {
+        "es": "Entretenimiento",
+        "en": "Blessing Ecosystem"
+      },
+      "description": {
+        "es": "En Blessing también tenemos un poco de entretenimiento pero no solo es entretenerse sino que podras formar tu economia en el proyecto, en utilidad de los juegos.",
+        "en": "Add the introduction for this page here. You can then attach Live & Upcoming showcases, custom sections, and buttons."
+      },
+      "heroImage": ""
+    }
+  ],
+  "showcaseBlocks": [
+    {
+      "id": "showcase-ecosystem-main",
+      "page": "juegos",
+      "title": {
+        "es": "Ecosistema de Juegos",
+        "en": "Blessing Ecosystem: Live & Coming Soon"
+      },
+      "subtitle": {
+        "es": "Explora los juegos ya listos y los próximos lanzamientos en preparación dentro del universo Blessing.",
+        "en": "Explore already live platforms and upcoming releases currently in preparation across the Blessing universe."
+      },
+      "accentColor": "blue",
+      "showFilters": true,
+      "items": [
+        {
+          "id": "sc-exchange",
+          "title": {
+            "es": "Bless Galaxy",
+            "en": "Blessing Exchange"
+          },
+          "category": {
+            "es": "Web3",
+            "en": "DeFi · Exchange"
+          },
+          "description": {
+            "es": "Juego de estrategia ambientado en el espacio, multijugador.",
+            "en": "Pure Web3 decentralized exchange to buy and sell Bles by connecting your wallet with only a 0.01% execution fee."
+          },
+          "status": "ready",
+          "statusLabel": {
+            "es": "Disponible",
+            "en": "Live Now"
+          },
+          "image": "/uploads/a3b9947a465fab1f1cebfa0c34955f22.png",
+          "color": "cyan",
+          "customHex": "#10b981",
+          "countdownEnabled": false,
+          "countdownTarget": "",
+          "countdownLabel": {
+            "es": "Lanzamiento en",
+            "en": "Launching in"
+          },
+          "hasLink": true,
+          "linkType": "url",
+          "linkUrl": "https://blessgalaxy.blesblessing.com/",
+          "linkPage": "exchange",
+          "linkSectionId": "",
+          "linkLabel": {
+            "es": "Visitar",
+            "en": "Open Exchange"
+          }
+        },
+        {
+          "id": "sc-1796412368886",
+          "title": {
+            "es": "Bless Parchiss",
+            "en": "Upcoming Release in Preparation"
+          },
+          "category": {
+            "es": "Próximamente",
+            "en": "Upcoming"
+          },
+          "description": {
+            "es": "Juego de mesa  de Parché, interactivo, multijugador.",
+            "en": "Brief explanation of what we are configuring and what this upcoming release brings."
+          },
+          "status": "preparing",
+          "statusLabel": {
+            "es": "Configurando",
+            "en": "Configuring"
+          },
+          "image": "",
+          "color": "rose",
+          "customHex": "#d97706",
+          "countdownEnabled": false,
+          "countdownTarget": "2026-12-11T19:26:08.886Z",
+          "countdownLabel": {
+            "es": "Disponible en",
+            "en": "Available in"
+          },
+          "hasLink": false,
+          "linkType": "url",
+          "linkUrl": "",
+          "linkPage": "home",
+          "linkSectionId": "",
+          "linkLabel": {
+            "es": "Más Detalles",
+            "en": "Learn More"
+          },
+          "shape": "chamfer"
+        }
+      ],
+      "defaultShape": "chamfer",
+      "cardWidthPx": 180
+    }
+  ],
+  "customSections": [],
+  "locales": {
+    "es": {
+      "nav": {
+        "home": "Inicio",
+        "token": "",
+        "utility": "Utilidad",
+        "games": "Juegos",
+        "exchange": ""
+      },
+      "hero": {
+        "title": "BLESSING",
+        "subtitle": "Social · Tecnología · Comunidad · Integridad",
+        "description": "Blessing es un proyecto de multiutilidad que permite su uso en diversos sectores. Desde negocios, transacciones, inversiones en activos, hasta el uso para juegos, NFT, colección del token o simplemente diversión.",
+        "cta": "Explorar Token Bles",
+        "secondaryCta": "Abrir Exchange"
+      },
+      "featuresHeader": {
+        "title": "Pilares del Ecosistema",
+        "subtitle": "Infraestructura Web3 diseñada para utilidad real, comunidad e impacto social."
+      },
+      "dappsHeader": {
+        "title": "Aplicaciones Descentralizadas",
+        "subtitle": "Herramientas on-chain construidas directamente sobre el ecosistema Blessing."
+      },
+      "tokenSection": {
+        "title": "Token de Blessing",
+        "subtitle": "Especificaciones verificadas on-chain en la red TuxaChain y distribución del suministro.",
+        "propsTitle": "Propiedades del Token",
+        "propName": "Nombre",
+        "propSymbol": "Símbolo",
+        "propType": "Tipo",
+        "propSupply": "Suministro Total",
+        "propContract": "Contrato",
+        "explorerText": "Explorador",
+        "tokenomicsTitle": "Tokenomics",
+        "addNetworkBtn": "Agregar Red Tuxa",
+        "addTokenBtn": "Agregar Token Bles",
+        "holdersLabel": "Holders",
+        "transfersLabel": "Transferencias"
+      },
+      "utilitySection": {
+        "title": "Utilidad",
+        "subtitle": "Un token pensado para circular en pagos, negocios reales y servicios digitales.",
+        "paragraphs": [
+          "En Blessing pensamos que el token Bles no solo es para acumular o simplemente tener el token, por lo que promovemos el uso del mismo. Imagina una comunidad activa con el token de tal forma que lo utilicen como forma de pago, transacciones, remesas, entre otras cosas.",
+          "Por lo que incentivamos a que el token Bles sea una opción para sus propios negocios, ventas de algún articulo, brindar algún servicio. De nuestra parte como proyecto estamos en la disposición de hacerlo, facilitando opciones para el uso del token.",
+          "Desde un simple Nft, uso de nuestras dapp, hasta algo tangible como renta de computador virtual, compras de gift amazon para comprar en las tiendas de Amazon, ventas de algún articulo, y mas."
+        ],
+        "highlightParagraph": "Claramente esto ayudaría de manera exponencial la economía del proyecto por lo que todos los poseedores del token participarían de las riquezas del mismo.",
+        "walletsTitle": "Carteras Oficiales"
+      },
+      "gamesSection": {
+        "title": "Juegos",
+        "subtitle": "Entretenimiento Web3 integrado en Blessing",
+        "introText": "En Blessing también tenemos un poco de entretenimiento pero no solo es entretenerse sino que podras formar tu economia en el proyecto, en utilidad de los juegos."
+      },
+      "exchangeSection": {
+        "title": "Blessing Exchange",
+        "subtitle": "Intercambio descentralizado puro Web3 con comisión mínima de ejecución.",
+        "p1": "Este exchange en Blessing es un Dapp donde puedes intercambiar para comprar y vender Bles.",
+        "p2": "Crea tu estrategia de trading y tradea con bles en este exchange descentralizado, podrás interactuar con el exchange conectando tu wallet metamask el medio con el cual crearas tus ordenes compra o venta, puro web3.",
+        "p3": "El exchange tiene un fee de un 0.01% solo cuando ejecutas la compra o la venta. Para todas las transacciones de manera normal debes pagar la red con wnear.",
+        "imageLabel": "Blessing Exchange",
+        "exchangeUrl": "https://blesexchange.vercel.app/",
+        "ctaButton": "Ir a Blessing Exchange"
+      },
+      "commerce": {
+        "title": "Comercio",
+        "subtitle": "Exchange y plataforma comercio",
+        "ctaLabel": "Abrir Blessing Exchange",
+        "exchangeUrl": "https://blesexchange.vercel.app/"
+      },
+      "contact": {
+        "title": "En Contacto",
+        "subtitle": "Visita nuestras redes sociales e interactúa más de cerca con Blessing"
+      },
+      "footer": {
+        "copyright": "Copyright © 2025 Blessing",
+        "privacyLabel": "Política de Privacidad",
+        "termsLabel": "Términos de Servicio"
+      }
+    },
+    "en": {
+      "nav": {
+        "home": "Home",
+        "token": "Bles Token",
+        "utility": "Utility",
+        "games": "Games",
+        "exchange": "Blessing Exchange"
+      },
+      "hero": {
+        "title": "BLESSING",
+        "subtitle": "Social · Technology · Community · Integrity",
+        "description": "Blessing is a multi-utility project usable in diverse sectors. From businesses, transactions, asset investments, to games, NFTs, token collection, or simply for fun.",
+        "cta": "Explore Bles Token",
+        "secondaryCta": "Open Exchange"
+      },
+      "featuresHeader": {
+        "title": "Ecosystem Pillars",
+        "subtitle": "Web3 infrastructure built for real-world utility, community, and social impact."
+      },
+      "dappsHeader": {
+        "title": "Decentralized Applications",
+        "subtitle": "On-chain tools engineered directly around the Blessing ecosystem."
+      },
+      "tokenSection": {
+        "title": "Blessing Token",
+        "subtitle": "Verified on-chain specifications on TuxaChain and transparent supply allocation.",
+        "propsTitle": "Token Properties",
+        "propName": "Name",
+        "propSymbol": "Symbol",
+        "propType": "Type",
+        "propSupply": "Total Supply",
+        "propContract": "Contract",
+        "explorerText": "Explorer",
+        "tokenomicsTitle": "Tokenomics",
+        "addNetworkBtn": "Add Tuxa Network",
+        "addTokenBtn": "Add Bles Token",
+        "holdersLabel": "Holders",
+        "transfersLabel": "Transfers"
+      },
+      "utilitySection": {
+        "title": "Utility",
+        "subtitle": "A token designed to circulate across payments, real businesses, and digital services.",
+        "paragraphs": [
+          "At Blessing we believe that the Bles token is not just for accumulating or simply holding, so we promote its use. Imagine an active community using the token as a form of payment, transactions, remittances, among other things.",
+          "Therefore, we encourage the Bles token to be an option for your own businesses, sales of any item, or providing a service. On our part as a project, we are willing to do so, facilitating options for the use of the token.",
+          "From a simple NFT, use of our dapps, to something tangible like virtual computer rental, purchasing amazon gift cards to shop at Amazon stores, sales of any item, and more."
+        ],
+        "highlightParagraph": "Clearly this would exponentially help the project's economy so that all token holders would participate in its wealth.",
+        "walletsTitle": "Official Wallets"
+      },
+      "gamesSection": {
+        "title": "Games",
+        "subtitle": "Web3 entertainment powered by the Bles token.",
+        "introText": "At Blessing we also have some entertainment, but it's not just about having fun; you can use your Bles in games looking to earn more Bles."
+      },
+      "exchangeSection": {
+        "title": "Blessing Exchange",
+        "subtitle": "Pure Web3 decentralized trading with a minimal 0.01% execution fee.",
+        "p1": "This exchange in Blessing is a Dapp where you can swap to buy and sell Bles.",
+        "p2": "Create your trading strategy and trade with Bles on this decentralized exchange. You can interact with the exchange by connecting your Metamask wallet, the medium through which you will create your buy or sell orders, pure web3.",
+        "p3": "The exchange has a 0.01% fee only when you execute a buy or sell. For all transactions normally you must pay the network fee with wnear.",
+        "imageLabel": "Blessing Exchange",
+        "exchangeUrl": "https://blesexchange.vercel.app/",
+        "ctaButton": "Open Blessing Exchange"
+      },
+      "commerce": {
+        "title": "Commerce",
+        "subtitle": "Exchange and commerce platform",
+        "ctaLabel": "Open Blessing Exchange",
+        "exchangeUrl": "https://blesexchange.vercel.app/"
+      },
+      "contact": {
+        "title": "Get in Touch",
+        "subtitle": "Visit our social networks and interact more closely with Blessing"
+      },
+      "footer": {
+        "copyright": "Copyright © 2025 Blessing",
+        "privacyLabel": "Privacy Policy",
+        "termsLabel": "Terms of Service"
+      }
+    }
+  }
+}

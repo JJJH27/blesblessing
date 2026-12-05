@@ -166,8 +166,23 @@ function normalizeSafeUrl(value: string, allowAssetScheme = false): string {
   const trimmed = value.trim();
   if (trimmed === '' || trimmed === '#') return trimmed;
   if (allowAssetScheme && trimmed.startsWith('asset:')) return trimmed;
+  if (allowAssetScheme && /^(?:\.?\/)?public\//i.test(trimmed)) {
+    const stripped = trimmed.replace(/^(?:\.?\/)?public\//i, '').replace(/^\/+/, '');
+    if (stripped && !stripped.includes('..')) {
+      return `/${stripped}`;
+    }
+  }
   if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return trimmed;
-  if (trimmed.startsWith('./')) return trimmed;
+  if (trimmed.startsWith('./') && !trimmed.includes('..')) {
+    return allowAssetScheme ? `/${trimmed.slice(2).replace(/^\/+/, '')}` : trimmed;
+  }
+  if (
+    allowAssetScheme &&
+    !trimmed.includes('..') &&
+    /^[a-zA-Z0-9_./-]+\.(png|jpe?g|webp|gif|svg|ico)(\?.*)?$/i.test(trimmed)
+  ) {
+    return `/${trimmed.replace(/^\/+/, '')}`;
+  }
   if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) {
     try {
       const parsed = new URL(trimmed);
@@ -189,24 +204,25 @@ function normalizeSafeUrl(value: string, allowAssetScheme = false): string {
 function sanitizeConfigDeep(obj: unknown, keyName = ''): unknown {
   if (typeof obj === 'string') {
     const lowerKey = keyName.toLowerCase();
-    const isUrlField =
-      lowerKey.includes('url') ||
-      lowerKey.includes('href') ||
-      lowerKey === 'link' ||
+    const isImageKey =
       lowerKey === 'image' ||
       lowerKey === 'heroimage' ||
       lowerKey === 'background' ||
+      lowerKey === 'utilityhero' ||
+      lowerKey === 'gameshero' ||
+      lowerKey === 'exchangehero' ||
+      lowerKey === 'exchangepreview' ||
       lowerKey.includes('img') ||
       lowerKey.includes('logo') ||
       lowerKey.includes('backdrop') ||
       lowerKey.includes('iconimage');
+    const isUrlField =
+      lowerKey.includes('url') ||
+      lowerKey.includes('href') ||
+      lowerKey === 'link' ||
+      isImageKey;
     if (isUrlField) {
-      const allowAsset =
-        lowerKey.includes('image') ||
-        lowerKey.includes('img') ||
-        lowerKey.includes('logo') ||
-        lowerKey.includes('backdrop') ||
-        lowerKey === 'background';
+      const allowAsset = isImageKey || lowerKey.includes('image');
       return normalizeSafeUrl(obj, allowAsset).slice(0, 8000);
     }
     return obj.slice(0, 8000);
@@ -433,6 +449,14 @@ async function startServer(): Promise<void> {
     const serialized = JSON.stringify(sanitized, null, 2);
     atomicWriteFile(CONFIG_FILE, serialized);
     atomicWriteFile(PUBLIC_CONFIG_FILE, serialized);
+    const distDir = path.resolve(__dirname, 'dist');
+    if (fs.existsSync(distDir)) {
+      try {
+        atomicWriteFile(path.join(distDir, 'site-config.json'), serialized);
+      } catch {
+        // Best-effort sync to dist
+      }
+    }
 
     // Ensure all uploaded images also exist in public/uploads/ for static & GitHub builds
     try {
@@ -467,7 +491,7 @@ async function startServer(): Promise<void> {
     }
   });
 
-  // Upload image file (protected — saved to uploads/ and public/uploads/ for static/GitHub builds)
+  // Upload image file (protected — saved directly inside public/ so Vite/Vercel serve it at /<filename>)
   app.post('/api/admin/upload', requireAdmin, (req: Request, res: Response) => {
     const dataUrl = typeof req.body?.dataUrl === 'string' ? req.body.dataUrl : '';
     const match = /^data:image\/(png|jpeg|jpg|webp|gif);base64,([A-Za-z0-9+/=]+)$/.exec(
@@ -487,23 +511,47 @@ async function startServer(): Promise<void> {
       res.status(400).json({ error: 'Invalid image file signature.' });
       return;
     }
-    const filename = `${crypto.randomBytes(16).toString('hex')}.${detectedExt}`;
-    const targetPath = path.resolve(UPLOADS_DIR, filename);
-    const publicTargetPath = path.resolve(PUBLIC_UPLOADS_DIR, filename);
-    if (
-      !targetPath.startsWith(UPLOADS_DIR + path.sep) ||
-      !publicTargetPath.startsWith(PUBLIC_UPLOADS_DIR + path.sep)
-    ) {
+
+    const rawFileName = typeof req.body?.fileName === 'string' ? req.body.fileName : '';
+    const baseName = rawFileName
+      .replace(/\.[^/.]+$/, '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9-]+/g, '-')
+      .replace(/-{2,}/g, '-')
+      .replace(/^-|-$/g, '')
+      .slice(0, 32);
+    const shortId = crypto.randomBytes(6).toString('hex');
+    const filename = `${baseName || 'img'}-${shortId}.${detectedExt}`;
+
+    const publicDirectPath = path.resolve(PUBLIC_DIR, filename);
+    if (!publicDirectPath.startsWith(PUBLIC_DIR + path.sep)) {
       res.status(403).json({ error: 'Invalid path.' });
       return;
     }
-    fs.writeFileSync(targetPath, buffer, { mode: 0o644 });
-    fs.writeFileSync(publicTargetPath, buffer, { mode: 0o644 });
-    res.status(201).json({ url: `/uploads/${filename}` });
+
+    fs.writeFileSync(publicDirectPath, buffer, { mode: 0o644 });
+
+    // Also sync to dist/ if a production build folder exists
+    const distDir = path.resolve(__dirname, 'dist');
+    if (fs.existsSync(distDir)) {
+      try {
+        const distFilePath = path.resolve(distDir, filename);
+        if (distFilePath.startsWith(distDir + path.sep)) {
+          fs.writeFileSync(distFilePath, buffer, { mode: 0o644 });
+        }
+      } catch {
+        // Best-effort sync
+      }
+    }
+
+    res.status(201).json({ url: `/${filename}` });
   });
 
   if (IS_PROD) {
     const distDir = path.resolve(__dirname, 'dist');
+    app.use(express.static(PUBLIC_DIR));
     app.use(express.static(distDir));
     app.get('/{*splat}', (_req: Request, res: Response) => {
       res.sendFile(path.join(distDir, 'index.html'));

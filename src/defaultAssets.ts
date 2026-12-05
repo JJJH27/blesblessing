@@ -1,15 +1,9 @@
-import heroBackdrop from './assets/images/hero_blockchain_backdrop_1796396655376.jpg';
-import blessingToken from './assets/images/blessing_token_emblem_1796396655996.jpg';
-import tuxaNode from './assets/images/tuxa_network_node_1796396656343.jpg';
-import exchangePreview from './assets/images/blessing_exchange_preview_1796396657412.jpg';
-import utilityEcosystem from './assets/images/blessing_utility_ecosystem_1796396655451.jpg';
-
 export const BUILTIN_ASSETS: Record<string, string> = {
-  'asset:backdrop': heroBackdrop,
-  'asset:token': blessingToken,
-  'asset:tuxa': tuxaNode,
-  'asset:exchange': exchangePreview,
-  'asset:utility': utilityEcosystem,
+  'asset:backdrop': '/images/hero_blockchain_backdrop_1796396655376.jpg',
+  'asset:token': '/images/blessing_token_emblem_1796396655996.jpg',
+  'asset:tuxa': '/images/tuxa_network_node_1796396656343.jpg',
+  'asset:exchange': '/images/blessing_exchange_preview_1796396657412.jpg',
+  'asset:utility': '/images/blessing_utility_ecosystem_1796396655451.jpg',
 };
 
 export function resolveImageUrl(value: string | undefined, fallbackAssetKey?: string): string {
@@ -18,13 +12,28 @@ export function resolveImageUrl(value: string | undefined, fallbackAssetKey?: st
     return BUILTIN_ASSETS[trimmed];
   }
   if (trimmed) {
-    // Allow only safe relative paths or http(s) URLs
-    if (
-      (trimmed.startsWith('/') && !trimmed.startsWith('//')) ||
-      trimmed.startsWith('./') ||
-      /^https?:\/\//i.test(trimmed)
-    ) {
+    if (/^https?:\/\//i.test(trimmed)) {
       return trimmed;
+    }
+    // Strip leading ./ or /public/ or public/ so all files resolve from public/ at site root "/"
+    if (/^(?:\.?\/)?public\//i.test(trimmed)) {
+      const stripped = trimmed.replace(/^(?:\.?\/)?public\//i, '').replace(/^\/+/, '');
+      if (stripped && !stripped.includes('..')) {
+        return `/${stripped}`;
+      }
+    }
+    if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
+      return trimmed;
+    }
+    if (trimmed.startsWith('./') && !trimmed.includes('..')) {
+      return `/${trimmed.slice(2).replace(/^\/+/, '')}`;
+    }
+    // Support bare image filenames or subfolders placed directly in public/ (e.g. "logo.png" or "images/logo.png")
+    if (
+      !trimmed.includes('..') &&
+      /^[a-zA-Z0-9_./-]+\.(png|jpe?g|webp|gif|svg|ico)(\?.*)?$/i.test(trimmed)
+    ) {
+      return `/${trimmed.replace(/^\/+/, '')}`;
     }
   }
   if (fallbackAssetKey && BUILTIN_ASSETS[fallbackAssetKey]) {

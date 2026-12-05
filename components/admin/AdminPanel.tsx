@@ -1062,7 +1062,7 @@ const AdminPanel: React.FC<AdminPanelProps> = ({
               <div>
                 <h2 className="font-display text-lg font-bold">Gestor de Imágenes</h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  Sube archivos directamente desde tu dispositivo o pega una URL para cambiar cualquier imagen de la web.
+                  Sube archivos directamente desde tu dispositivo (se guardan directo en la carpeta <span className="font-mono-data">public/</span> para que funcionen en Vercel, GitHub o cualquier hosting) o pega una ruta como <span className="font-mono-data">/mi-imagen.png</span>.
                 </p>
               </div>
 
@@ -3208,9 +3208,9 @@ const AdminPanel: React.FC<AdminPanelProps> = ({
                 <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                   Al presionar "Guardar Cambios", el servidor guarda automáticamente en{' '}
                   <span className="font-mono-data">data/site-config.json</span> y{' '}
-                  <span className="font-mono-data">public/site-config.json</span> (junto con las imágenes subidas en{' '}
-                  <span className="font-mono-data">public/uploads/</span>). Si subes archivos manualmente a GitHub o despliegas compilación estática, asegúrate de incluir la carpeta{' '}
-                  <span className="font-mono-data">public/</span> o reemplaza <span className="font-mono-data">constants.ts</span> con el archivo exportado aquí.
+                  <span className="font-mono-data">public/site-config.json</span>, y todas las imágenes subidas se colocan directamente dentro de la carpeta{' '}
+                  <span className="font-mono-data">public/</span>. Si subes archivos a GitHub o despliegas en Vercel, incluye la carpeta{' '}
+                  <span className="font-mono-data">public/</span> completa para que todas tus imágenes y cambios se muestren correctamente.
                 </p>
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <button

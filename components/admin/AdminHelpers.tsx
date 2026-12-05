@@ -114,17 +114,23 @@ export const ImageField: React.FC<ImageFieldProps> = ({
           'Content-Type': 'application/json',
           Authorization: `Bearer ${adminToken}`,
         },
-        body: JSON.stringify({ dataUrl }),
+        body: JSON.stringify({ dataUrl, fileName: file.name }),
       });
 
-      const data = await res.json();
+      const ct = res.headers.get('content-type') || '';
+      const data = ct.includes('application/json') ? await res.json() : {};
       if (!res.ok) {
-        onError?.(data.error || 'Error subiendo imagen.');
+        onError?.(
+          data.error ||
+            'No se pudo guardar en /public desde este hosting estático. Sube la imagen en tu PC o agrégala a la carpeta public/ usando /nombre.png.'
+        );
       } else if (typeof data.url === 'string') {
         onChange(data.url);
       }
     } catch {
-      onError?.('No se pudo subir la imagen al servidor.');
+      onError?.(
+        'No se pudo subir la imagen al servidor. Si estás en un hosting estático, agrégala en public/ y usa /nombre-imagen.png.'
+      );
     } finally {
       setUploading(false);
       if (fileRef.current) fileRef.current.value = '';
@@ -162,10 +168,10 @@ export const ImageField: React.FC<ImageFieldProps> = ({
             type="text"
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            placeholder="https://... o /uploads/... o ./imagen.png"
+            placeholder="/mi-imagen.png o /images/... o https://..."
             className={inputBaseClass}
           />
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <input
               ref={fileRef}
               type="file"
@@ -184,10 +190,10 @@ export const ImageField: React.FC<ImageFieldProps> = ({
               ) : (
                 <Upload className="w-3.5 h-3.5" />
               )}
-              <span>{uploading ? 'Subiendo...' : 'Subir imagen'}</span>
+              <span>{uploading ? 'Subiendo...' : 'Subir a public/'}</span>
             </button>
             <span className="text-[11px] text-slate-500 dark:text-slate-400">
-              PNG, JPG, WEBP, GIF (máx. 5 MB)
+              Se guarda en la carpeta public/ · PNG, JPG, WEBP, GIF (máx. 5 MB)
             </span>
           </div>
         </div>

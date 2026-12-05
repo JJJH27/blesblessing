@@ -209,6 +209,8 @@ export interface CustomSection {
 export interface CustomPageConfig {
   id: string;
   slug: string;
+  enabled?: boolean;
+  inMainPages?: boolean;
   showInMenu: boolean;
   navLabel: LocalizedText;
   title: LocalizedText;

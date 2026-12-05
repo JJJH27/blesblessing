@@ -19,6 +19,7 @@ import { resolveImageUrl } from './src/defaultAssets';
 import {
   BuiltInPageId,
   ButtonPlacement,
+  CustomPageConfig,
   Language,
   PageId,
   SiteButtonConfig,
@@ -36,10 +37,14 @@ function isBuiltInPageActive(cfg: SiteConfig, id: BuiltInPageId): boolean {
   return !meta.deleted && meta.enabled;
 }
 
+function isCustomPageActive(page: CustomPageConfig): boolean {
+  return page.enabled !== false && Boolean(page.slug.trim());
+}
+
 function getDefaultActivePage(cfg: SiteConfig): PageId {
   const firstBuiltIn = BUILTIN_PAGES.find((id) => isBuiltInPageActive(cfg, id));
   if (firstBuiltIn) return firstBuiltIn;
-  const firstCustom = (cfg.customPages || []).find((p) => Boolean(p.slug.trim()));
+  const firstCustom = (cfg.customPages || []).find((p) => isCustomPageActive(p));
   if (firstCustom) return firstCustom.slug;
   return 'home';
 }
@@ -57,7 +62,7 @@ function parseRouteFromPath(pathname: string, cfg: SiteConfig): RouteState {
     return getDefaultActivePage(cfg);
   }
   const customMatch = (cfg.customPages || []).find(
-    (p) => p.slug.toLowerCase() === slug
+    (p) => p.slug.toLowerCase() === slug && isCustomPageActive(p)
   );
   if (customMatch) return customMatch.slug;
   return getDefaultActivePage(cfg);
@@ -298,7 +303,9 @@ const App: React.FC = () => {
   // Resolve active page (fallback to first remaining active page if a main or custom page was deleted)
   const fallbackPage = getDefaultActivePage(config);
   const isBuiltIn = BUILTIN_PAGES.includes(route as BuiltInPageId);
-  const matchedCustomPage = config.customPages.find((p) => p.slug === route);
+  const matchedCustomPage = config.customPages.find(
+    (p) => p.slug.toLowerCase() === String(route).toLowerCase() && isCustomPageActive(p)
+  );
   const currentPage: PageId = isBuiltIn
     ? isBuiltInPageActive(config, route as BuiltInPageId)
       ? route
@@ -309,13 +316,17 @@ const App: React.FC = () => {
 
   const activeCustomPage =
     !BUILTIN_PAGES.includes(currentPage as BuiltInPageId)
-      ? config.customPages.find((p) => p.slug === currentPage)
+      ? config.customPages.find(
+          (p) =>
+            p.slug.toLowerCase() === String(currentPage).toLowerCase() &&
+            isCustomPageActive(p)
+        )
       : undefined;
 
   const pageCustomSections = config.customSections.filter((s) => s.page === currentPage);
   const pageShowcaseBlocks = (config.showcaseBlocks || []).filter((b) => b.page === currentPage);
 
-  // Compute dynamic navigation menu links from non-deleted built-in pages + custom pages
+  // Compute dynamic navigation menu links from non-deleted built-in pages + active custom pages in menu
   const navLinks: Array<{ name: string; id: PageId }> = [
     ...BUILTIN_PAGES.filter((id) => {
       const meta = config.builtInPagesMeta?.[id];
@@ -326,7 +337,7 @@ const App: React.FC = () => {
       name: t.nav[id],
     })),
     ...(config.customPages || [])
-      .filter((p) => p.showInMenu && Boolean(p.slug.trim()))
+      .filter((p) => isCustomPageActive(p) && p.showInMenu)
       .map((p) => ({
         id: p.slug,
         name: p.navLabel[lang] || p.navLabel.es || p.title[lang] || p.title.es || p.slug,

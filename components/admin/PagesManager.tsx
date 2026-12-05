@@ -93,12 +93,18 @@ export const PagesManager: React.FC<PagesManagerProps> = ({
   onPreviewPage,
 }) => {
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [slugDrafts, setSlugDrafts] = useState<Record<string, string>>({});
+
+  const isCustomEnabled = (pg: CustomPageConfig): boolean => pg.enabled !== false;
+  const isCustomInMainPages = (pg: CustomPageConfig): boolean =>
+    pg.inMainPages ?? pg.showInMenu;
 
   const activeBuiltInCount = BUILTIN_PAGE_LIST.filter((pg) => {
     const meta = draft.builtInPagesMeta?.[pg.id];
     return meta ? !meta.deleted && meta.enabled : true;
   }).length;
-  const totalActivePages = activeBuiltInCount + draft.customPages.length;
+  const activeCustomCount = draft.customPages.filter(isCustomEnabled).length;
+  const totalActivePages = activeBuiltInCount + activeCustomCount;
 
   const activeBuiltInPages = BUILTIN_PAGE_LIST.filter(
     (pg) => !draft.builtInPagesMeta?.[pg.id]?.deleted
@@ -106,6 +112,8 @@ export const PagesManager: React.FC<PagesManagerProps> = ({
   const deletedBuiltInPages = BUILTIN_PAGE_LIST.filter(
     (pg) => Boolean(draft.builtInPagesMeta?.[pg.id]?.deleted)
   );
+  const mainCustomPages = draft.customPages.filter(isCustomInMainPages);
+  const nonMainCustomPages = draft.customPages.filter((pg) => !isCustomInMainPages(pg));
 
   const deleteBuiltInPage = (pgId: BuiltInPageId, label: string) => {
     const meta = draft.builtInPagesMeta?.[pgId];
@@ -151,6 +159,8 @@ export const PagesManager: React.FC<PagesManagerProps> = ({
     const newPage: CustomPageConfig = {
       id: `page-${Date.now()}`,
       slug,
+      enabled: true,
+      inMainPages: true,
       showInMenu: true,
       navLabel: { es: `Nueva Página ${n}`, en: `New Page ${n}` },
       title: { es: `Nueva Página ${n}`, en: `New Page ${n}` },
@@ -166,7 +176,26 @@ export const PagesManager: React.FC<PagesManagerProps> = ({
       d.customPages.push(newPage);
       return d;
     });
-    onNotify('success', `Página "/${slug}" creada. Puedes agregarle secciones, botones o presentaciones.`);
+    onNotify('success', `Página "/${slug}" creada y agregada a Páginas Principales y Menú de Navegación.`);
+  };
+
+  const setCustomInMainPages = (pageId: string, include: boolean, slug: string) => {
+    updateDraft((d) => {
+      const target = d.customPages.find((p) => p.id === pageId);
+      if (!target) return d;
+      target.inMainPages = include;
+      target.showInMenu = include;
+      if (include) {
+        target.enabled = true;
+      }
+      return d;
+    });
+    onNotify(
+      'success',
+      include
+        ? `Página "/${slug}" agregada a Páginas Principales y Menú de Navegación.`
+        : `Página "/${slug}" quitada de Páginas Principales y Menú de Navegación.`
+    );
   };
 
   const moveCustomPage = (idx: number, dir: -1 | 1) => {
@@ -180,7 +209,7 @@ export const PagesManager: React.FC<PagesManagerProps> = ({
   };
 
   const deleteCustomPage = (page: CustomPageConfig) => {
-    if (totalActivePages <= 1) {
+    if (isCustomEnabled(page) && totalActivePages <= 1) {
       onNotify('error', 'Debe quedar al menos una página activa en el sitio.');
       return;
     }
@@ -264,14 +293,14 @@ export const PagesManager: React.FC<PagesManagerProps> = ({
               Páginas Principales y Menú de Navegación
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Controla qué páginas principales aparecen en el menú, desactívalas o elimínalas por completo (incluyendo Inicio, Token, Utilidad, Juegos o Exchange).
+              Controla qué páginas principales y páginas creadas aparecen en el menú de navegación, desactívalas, quítalas de principales o elimínalas.
             </p>
           </div>
         </div>
 
-        {activeBuiltInPages.length === 0 ? (
+        {activeBuiltInPages.length === 0 && mainCustomPages.length === 0 ? (
           <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 p-6 text-center text-xs text-slate-500 dark:text-slate-400">
-            Todas las páginas principales fueron eliminadas. El sitio usa tus páginas personalizadas.
+            No hay páginas en Principales y Menú de Navegación. Puedes restaurar una página principal o agregar una de tus páginas creadas abajo.
           </div>
         ) : (
           <div className="divide-y divide-slate-200 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
@@ -382,6 +411,136 @@ export const PagesManager: React.FC<PagesManagerProps> = ({
                 </div>
               );
             })}
+
+            {mainCustomPages.map((pg) => {
+              const enabled = isCustomEnabled(pg);
+              const navLabel =
+                pg.navLabel[editLang] || pg.navLabel.es || pg.title[editLang] || pg.slug;
+
+              return (
+                <div
+                  key={pg.id}
+                  className="p-4 bg-slate-50/50 dark:bg-[#080E1C] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                >
+                  <div className="space-y-0.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-sm font-semibold text-slate-900 dark:text-white">
+                        {navLabel}
+                      </span>
+                      <span className="font-mono-data text-[11px] px-2 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                        /{pg.slug}
+                      </span>
+                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-600/15 text-emerald-700 dark:text-emerald-300">
+                        Creada
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      {enabled
+                        ? 'Página activa y accesible desde su enlace.'
+                        : 'Página desactivada temporalmente.'}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={!enabled}
+                      onClick={() =>
+                        updateDraft((d) => {
+                          const target = d.customPages.find((p) => p.id === pg.id);
+                          if (target) {
+                            target.showInMenu = !pg.showInMenu;
+                          }
+                          return d;
+                        })
+                      }
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer disabled:opacity-40 whitespace-nowrap ${
+                        pg.showInMenu && enabled
+                          ? 'border-blue-600 bg-blue-600/10 text-blue-700 dark:text-blue-300'
+                          : 'border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400'
+                      }`}
+                    >
+                      <MenuIcon className="w-3.5 h-3.5" />
+                      <span>{pg.showInMenu ? 'En el Menú' : 'Oculta del Menú'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (enabled && totalActivePages <= 1) {
+                          onNotify('error', 'Debe quedar al menos una página activa en el sitio.');
+                          return;
+                        }
+                        updateDraft((d) => {
+                          const target = d.customPages.find((p) => p.id === pg.id);
+                          if (target) {
+                            const nextEnabled = !enabled;
+                            target.enabled = nextEnabled;
+                            if (!nextEnabled) {
+                              target.showInMenu = false;
+                            }
+                          }
+                          return d;
+                        });
+                      }}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                        enabled
+                          ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                          : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                      }`}
+                    >
+                      {enabled ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+                      <span>{enabled ? 'Activa' : 'Oculta'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => onPreviewPage(pg.slug)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 cursor-pointer whitespace-nowrap"
+                    >
+                      <Globe className="w-3.5 h-3.5" />
+                      <span>Ver</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setCustomInMainPages(pg.id, false, pg.slug)}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-amber-700 dark:text-amber-300 border border-amber-300/70 dark:border-amber-700/60 hover:bg-amber-50 dark:hover:bg-amber-950/30 cursor-pointer whitespace-nowrap"
+                    >
+                      <EyeOff className="w-3.5 h-3.5" />
+                      <span>Quitar</span>
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {nonMainCustomPages.length > 0 && (
+          <div className="rounded-xl border border-dashed border-blue-300 dark:border-blue-800 bg-blue-50/40 dark:bg-blue-950/20 p-4 space-y-2.5">
+            <div className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+              Páginas creadas disponibles para poner en Páginas Principales y Menú ({nonMainCustomPages.length})
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {nonMainCustomPages.map((pg) => {
+                const label =
+                  pg.navLabel[editLang] || pg.navLabel.es || pg.title[editLang] || pg.slug;
+                return (
+                  <button
+                    key={pg.id}
+                    type="button"
+                    onClick={() => setCustomInMainPages(pg.id, true, pg.slug)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-blue-400/60 dark:border-blue-700 bg-white dark:bg-slate-900 text-xs font-semibold text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950/40 cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>
+                      Poner {label} (/{pg.slug})
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         )}
 
@@ -454,19 +613,42 @@ export const PagesManager: React.FC<PagesManagerProps> = ({
                 className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#080E1C] p-5 space-y-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <Globe className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                     <span className="font-mono-data text-xs font-semibold text-slate-700 dark:text-slate-200">
                       /{pg.slug}
                     </span>
-                    {pg.showInMenu && (
+                    {isCustomInMainPages(pg) && (
+                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-600/15 text-emerald-700 dark:text-emerald-300">
+                        En Principales y Menú
+                      </span>
+                    )}
+                    {pg.showInMenu && isCustomEnabled(pg) && (
                       <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-600/15 text-blue-700 dark:text-blue-300">
                         Visible en Menú
                       </span>
                     )}
                   </div>
 
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setCustomInMainPages(pg.id, !isCustomInMainPages(pg), pg.slug)
+                      }
+                      className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                        isCustomInMainPages(pg)
+                          ? 'border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/30'
+                          : 'border-blue-600 bg-blue-600 text-white hover:bg-blue-700'
+                      }`}
+                    >
+                      <MenuIcon className="w-3.5 h-3.5" />
+                      <span>
+                        {isCustomInMainPages(pg)
+                          ? 'Quitar de Principales y Menú'
+                          : 'Poner en Principales y Menú'}
+                      </span>
+                    </button>
                     <button
                       type="button"
                       onClick={() => onPreviewPage(pg.slug)}
@@ -511,9 +693,19 @@ export const PagesManager: React.FC<PagesManagerProps> = ({
                   >
                     <input
                       type="text"
-                      value={pg.slug}
+                      value={slugDrafts[pg.id] ?? pg.slug}
                       onChange={(e) => {
-                        const clean = sanitizeSlug(e.target.value);
+                        const rawTyped = e.target.value
+                          .toLowerCase()
+                          .normalize('NFD')
+                          .replace(/[\u0300-\u036f]/g, '')
+                          .replace(/[^a-z0-9-]+/g, '-')
+                          .replace(/-{2,}/g, '-')
+                          .slice(0, 48);
+
+                        setSlugDrafts((prev) => ({ ...prev, [pg.id]: rawTyped }));
+
+                        const clean = sanitizeSlug(rawTyped);
                         if (!clean || RESERVED_SLUGS.has(clean)) {
                           return;
                         }
@@ -525,6 +717,7 @@ export const PagesManager: React.FC<PagesManagerProps> = ({
                           return;
                         }
                         const oldSlug = pg.slug;
+                        if (clean === oldSlug) return;
                         updateDraft((d) => {
                           d.customPages[idx].slug = clean;
                           // Keep sections, showcases, and buttons linked to this page in sync
@@ -542,6 +735,20 @@ export const PagesManager: React.FC<PagesManagerProps> = ({
                             if (b.targetPage === oldSlug) b.targetPage = clean;
                           });
                           return d;
+                        });
+                      }}
+                      onBlur={() => {
+                        const raw = slugDrafts[pg.id];
+                        if (raw !== undefined) {
+                          const clean = sanitizeSlug(raw);
+                          if (RESERVED_SLUGS.has(clean)) {
+                            onNotify('error', `La ruta "/${clean}" está reservada por el sistema.`);
+                          }
+                        }
+                        setSlugDrafts((prev) => {
+                          const next = { ...prev };
+                          delete next[pg.id];
+                          return next;
                         });
                       }}
                       className={`${inputBaseClass} font-mono-data`}
@@ -562,23 +769,24 @@ export const PagesManager: React.FC<PagesManagerProps> = ({
                     />
                   </FieldWrapper>
 
-                  <FieldWrapper label="Visibilidad en el Menú">
+                  <FieldWrapper label="Páginas Principales y Menú">
                     <button
                       type="button"
                       onClick={() =>
-                        updateDraft((d) => {
-                          d.customPages[idx].showInMenu = !pg.showInMenu;
-                          return d;
-                        })
+                        setCustomInMainPages(pg.id, !isCustomInMainPages(pg), pg.slug)
                       }
                       className={`w-full h-[42px] px-3.5 rounded-lg border text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
-                        pg.showInMenu
+                        isCustomInMainPages(pg)
                           ? 'border-emerald-600 bg-emerald-600/10 text-emerald-700 dark:text-emerald-300'
                           : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-[#090F1E] text-slate-600 dark:text-slate-400'
                       }`}
                     >
                       <MenuIcon className="w-3.5 h-3.5" />
-                      <span>{pg.showInMenu ? 'Mostrando en Menú' : 'Oculta del Menú'}</span>
+                      <span>
+                        {isCustomInMainPages(pg)
+                          ? 'En Principales y Menú'
+                          : 'Fuera de Principales y Menú'}
+                      </span>
                     </button>
                   </FieldWrapper>
                 </div>

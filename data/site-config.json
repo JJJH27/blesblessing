@@ -20,11 +20,11 @@
   },
   "images": {
     "background": "asset:backdrop",
-    "heroLogo": "/uploads/c67719e9db0a64b11f6e372efa6010e1.png",
-    "tokenLogo": "/uploads/a603c43e4cabd7263e5c9eb27159df7b.png",
+    "heroLogo": "/public/uploads/c67719e9db0a64b11f6e372efa6010e1.png",
+    "tokenLogo": "/public/uploads/a603c43e4cabd7263e5c9eb27159df7b.png",
     "tuxaLogo": "asset:tuxa",
-    "explorerLogo": "/uploads/f36da2553614572071f110f49fbc6c23.png",
-    "utilityHero": "/uploads/817946af1bccab4a3691dc79e7fc0179.png",
+    "explorerLogo": "/public/uploads/f36da2553614572071f110f49fbc6c23.png",
+    "utilityHero": "/public/uploads/817946af1bccab4a3691dc79e7fc0179.png",
     "walletWebLogo": "/uploads/3e2127b59635cebc3b9d31bdae054622.png",
     "walletAndroidLogo": "/uploads/6b8e152b801a2aaf1584a681f954de70.png",
     "gamesHero": "/uploads/5a7d4424e992a737d2557c83763cd272.png",
@@ -202,36 +202,7 @@
       "accent": "indigo"
     }
   ],
-  "wallets": [
-    {
-      "id": "wallet-web",
-      "name": {
-        "es": "Bles Wallet",
-        "en": "Bles Wallet"
-      },
-      "subtitle": {
-        "es": "Acceso web instantáneo para gestionar y transferir Bles.",
-        "en": "Instant web access to manage and transfer Bles."
-      },
-      "url": "https://bleswallet.vercel.app/",
-      "image": "",
-      "platform": "web"
-    },
-    {
-      "id": "wallet-android",
-      "name": {
-        "es": "Bles Wallet Android",
-        "en": "Bles Wallet Android"
-      },
-      "subtitle": {
-        "es": "Aplicación móvil Android para llevar tus Bles contigo.",
-        "en": "Android mobile app to carry your Bles anywhere."
-      },
-      "url": "https://www.google.com/url?q=https%3A%2F%2Famaranth-gothic-carp-349.mypinata.cloud%2Fipfs%2Fbafybeid6pug6lzthwea2f2pbs36wfigruwo3pinxgitzsupkswghkbwvnq&sa=D&sntz=1&usg=AOvVaw0Mvwa53iIESeXgKqmi0kDH",
-      "image": "",
-      "platform": "android"
-    }
-  ],
+  "wallets": [],
   "games": [],
   "socials": [
     {
@@ -477,9 +448,9 @@
         "title": "Utilidad",
         "subtitle": "Un token pensado para circular en pagos, negocios reales y servicios digitales.",
         "paragraphs": [
-          "En Blessing pensamos que el token Bles no solo es para acumular o simplemente tener el token, por lo que promovemos el uso del mismo. Imagina una comunidad activa con el token de tal forma que lo utilicen como forma de pago, transacciones, remesas, entre otras cosas.",
-          "Por lo que incentivamos a que el token Bles sea una opción para sus propios negocios, ventas de algún articulo, brindar algún servicio. De nuestra parte como proyecto estamos en la disposición de hacerlo, facilitando opciones para el uso del token.",
-          "Desde un simple Nft, uso de nuestras dapp, hasta algo tangible como renta de computador virtual, compras de gift amazon para comprar en las tiendas de Amazon, ventas de algún articulo, y mas."
+          "En Blessing pensamos que  no solo es para acumular o simplemente tener un token o moneda, por lo que promovemos el uso del mismo. Imagina una comunidad activa con el token de tal forma que lo utilicen como forma de pago, transacciones, remesas, entre otras cosas.",
+          "Por lo que incentivamos a que Blessing sea una opción para sus propios negocios, ventas de algún articulo, brindar algún servicio. De nuestra parte como proyecto estamos en la disposición de hacerlo, facilitando opciones para el uso del token.",
+          "Desde un simple Nft,  hasta algo tangible como renta de computador virtual, compras de gift amazon para comprar en las tiendas de Amazon, ventas de algún articulo, y mas."
         ],
         "highlightParagraph": "Claramente esto ayudaría de manera exponencial la economía del proyecto por lo que todos los poseedores del token participarían de las riquezas del mismo.",
         "walletsTitle": "Carteras Oficiales"

@@ -37,6 +37,16 @@ const Navbar: React.FC<NavbarProps> = ({
     setIsOpen(false);
   };
 
+  const getHref = (id: PageId) => (id === 'home' ? '/' : `/${id}`);
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, target: PageId) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    handleNavigation(target);
+  };
+
   const navLinks: Array<{ name: string; id: PageId }> = customNavLinks ?? [
     { name: t.home, id: 'home' },
     { name: t.token, id: 'token' },
@@ -48,28 +58,29 @@ const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="fixed top-0 inset-x-0 z-50 bg-white/88 dark:bg-[#070B14]/85 backdrop-blur-md border-b border-slate-200/90 dark:border-slate-800/80 transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-8 h-16 md:h-20">
+        <div className="flex items-center justify-between gap-6 md:gap-8 h-16 md:h-20">
           {/* Zone 1: Single-line Brand Wordmark */}
-          <button
-            type="button"
-            onClick={() => handleNavigation('home')}
+          <a
+            href={getHref(navLinks[0]?.id || 'home')}
+            onClick={(e) => handleLinkClick(e, navLinks[0]?.id || 'home')}
             className="font-display text-xl font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 rounded"
           >
             {brandName}
-          </button>
+          </a>
 
-          {/* Zone 2: 5 Clean Single-Line Navigation Links */}
+          {/* Zone 2: Clean Single-Line Navigation Links */}
           <nav
             aria-label="Primary"
-            className="hidden lg:flex items-center gap-7"
+            className="hidden lg:flex items-center gap-5 xl:gap-7 min-w-0 overflow-x-auto"
           >
             {navLinks.map((link) => {
               const active = currentPage === link.id;
               return (
-                <button
+                <a
                   key={link.id}
-                  type="button"
-                  onClick={() => handleNavigation(link.id)}
+                  href={getHref(link.id)}
+                  onClick={(e) => handleLinkClick(e, link.id)}
+                  aria-current={active ? 'page' : undefined}
                   className={`type-nav relative py-2 font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
                       ? 'text-slate-950 dark:text-white'
@@ -84,7 +95,7 @@ const Navbar: React.FC<NavbarProps> = ({
                         : 'opacity-0'
                     }`}
                   />
-                </button>
+                </a>
               );
             })}
           </nav>
@@ -131,10 +142,11 @@ const Navbar: React.FC<NavbarProps> = ({
             {navLinks.map((link) => {
               const active = currentPage === link.id;
               return (
-                <button
+                <a
                   key={link.id}
-                  type="button"
-                  onClick={() => handleNavigation(link.id)}
+                  href={getHref(link.id)}
+                  onClick={(e) => handleLinkClick(e, link.id)}
+                  aria-current={active ? 'page' : undefined}
                   className={`block w-full text-left px-4 py-3 rounded-lg text-base font-medium transition-colors cursor-pointer ${
                     active
                       ? 'bg-slate-100 dark:bg-slate-800/80 text-[var(--accent-text)] font-semibold'
@@ -142,7 +154,7 @@ const Navbar: React.FC<NavbarProps> = ({
                   }`}
                 >
                   {link.name}
-                </button>
+                </a>
               );
             })}
           </div>
